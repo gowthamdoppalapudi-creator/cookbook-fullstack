@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+}
+
+/* ── LIGHT MODE ── */
+body {
+  background-color: #FDFAF5;
+  color: #1C1814;
+}
+
+/* ── DARK MODE ── */
+.dark body {
+  background-color: #141210;
+  color: #F0EDE8;
+}
+
+/* Force all text visible in dark mode */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: #F0EDE8 !important;
+}
+
+.dark p, .dark span, .dark label, .dark a {
+  color: #C8C3BC;
+}
+
+.dark .text-warm-dark { color: #F0EDE8 !important; }
+.dark .text-muted { color: #9A9189 !important; }
+
+/* Navbar */
+.dark nav {
+  background-color: #1A1714 !important;
+  border-color: #2E2A26 !important;
+}
+
+/* Cards */
+.dark .card, .dark [class*="rounded-2xl"] {
+  background-color: #1E1B17 !important;
+  border-color: #2E2A26 !important;
+}
+
+/* Inputs */
+.dark input, .dark textarea, .dark select {
+  background-color: #252119 !important;
+  border-color: #3A3530 !important;
+  color: #F0EDE8 !important;
+}
+
+.dark input::placeholder, .dark textarea::placeholder {
+  color: #5A5248 !important;
+}
+
+/* Page backgrounds */
+.dark .bg-cream, .dark [class*="bg-cream"] {
+  background-color: #141210 !important;
+}
+
+.dark .bg-white {
+  background-color: #1E1B17 !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #1A1714 !important;
+}
+
+/* Borders */
+.dark .border-gray-100, .dark .border-gray-200 {
+  border-color: #2E2A26 !important;
+}
+
+/* Tags */
+.dark .tag-green {
+  background-color: rgba(45, 106, 79, 0.25) !important;
+  color: #6FCF97 !important;
+}
+
+.dark .tag-amber {
+  background-color: rgba(212, 130, 26, 0.2) !important;
+  color: #F6C768 !important;
+}
+
+/* Filter buttons */
+.dark button {
+  color: #C8C3BC;
+}
+
+/* Recipe card image gradients look fine in dark - keep them */
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent-green text-white px-6 py-2.5 rounded-full font-medium text-sm hover:bg-green-800 transition-colors duration-200;
+  }
+  .btn-outline {
+    @apply border border-gray-200 text-warm-dark px-6 py-2.5 rounded-full font-medium text-sm hover:border-accent-green hover:text-accent-green transition-colors duration-200 bg-transparent;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-200 rounded-xl font-sans text-sm text-warm-dark bg-white outline-none focus:border-accent-green transition-colors duration-200 placeholder-gray-300;
+  }
+  .card {
+    @apply bg-white border border-gray-100 rounded-2xl overflow-hidden;
+  }
+  .section-title {
+    @apply font-serif text-2xl font-semibold text-warm-dark;
+  }
+  .tag-green {
+    @apply bg-green-50 text-green-800 text-xs font-medium px-3 py-1 rounded-full;
+  }
+  .tag-amber {
+    @apply bg-amber-50 text-amber-800 text-xs font-medium px-3 py-1 rounded-full;
+  }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D3D0CA; border-radius: 3px; }
+.dark ::-webkit-scrollbar-thumb { background: #3A3530; }
+
+.Toastify__toast {
+  font-family: 'DM Sans', sans-serif !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+}
+
+.dark .Toastify__toast {
+  background-color: #1E1B17 !important;
+  color: #F0EDE8 !important;
+}
